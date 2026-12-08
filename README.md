@@ -1,6 +1,6 @@
-# Cockpit — Level 0
+# Cockpit — First Motion
 
-Empty Vite + React + TypeScript starter with a performance-budget `CLAUDE.md`. This is the ship-ready base before you build anything on top.
+Vite + React starter with an animated hero: a rolling-number counter on a fake metric. Built through the prompt → generate → refine → ship loop.
 
 ## Run locally
 
@@ -9,13 +9,7 @@ npm install
 npm run dev
 ```
 
-Open [http://localhost:5173](http://localhost:5173). You should see the Level 0 cockpit screen.
-
-## Checklist
-
-- [x] Dev server on `localhost:5173`
-- [x] `CLAUDE.md` with performance budget in the project root
-- [x] Project committed and pushed to GitHub
+Open [http://localhost:5173](http://localhost:5173). The metric digits roll into place on load.
 
 ## Scripts
 
@@ -25,3 +19,7 @@ Open [http://localhost:5173](http://localhost:5173). You should see the Level 0 
 | `npm run build` | Typecheck + production build |
 | `npm run preview` | Serve the production build |
 | `npm run lint` | Lint with oxlint |
+
+## Performance budget
+
+See `CLAUDE.md`. Current production JS stays under 250KB gzipped.

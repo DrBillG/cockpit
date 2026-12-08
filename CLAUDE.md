@@ -1,6 +1,6 @@
-# Cockpit — Level 0
+# Cockpit — First Motion
 
-Vite + React + TypeScript starter. Empty on purpose: this is the ship-ready base.
+Vite + React + TypeScript. Hero uses a CSS rolling-number metric on load (transform only).
 
 ## Commands
 

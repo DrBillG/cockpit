@@ -1,18 +1,76 @@
+import { useEffect, useState, type CSSProperties } from 'react'
 import './App.css'
+
+const METRIC_VALUE = 1284
+const METRIC_LABEL = 'pages shipped this month'
+const DIGITS = Array.from({ length: 10 }, (_, i) => i)
+
+function RollingDigit({ digit, delayMs }: { digit: number; delayMs: number }) {
+  const [ready, setReady] = useState(false)
+
+  useEffect(() => {
+    const frame = requestAnimationFrame(() => setReady(true))
+    return () => cancelAnimationFrame(frame)
+  }, [])
+
+  return (
+    <span className="digit-window" aria-hidden="true">
+      <span
+        className={`digit-strip${ready ? ' is-rolling' : ''}`}
+        style={
+          {
+            '--digit': digit,
+            '--delay': `${delayMs}ms`,
+          } as CSSProperties
+        }
+      >
+        {DIGITS.map((n) => (
+          <span key={n} className="digit-face">
+            {n}
+          </span>
+        ))}
+      </span>
+    </span>
+  )
+}
+
+function RollingMetric({ value }: { value: number }) {
+  const formatted = value.toLocaleString('en-US')
+  const chars = formatted.split('')
+
+  return (
+    <p className="metric" aria-label={`${formatted} ${METRIC_LABEL}`}>
+      <span className="metric-value">
+        {chars.map((char, index) =>
+          /\d/.test(char) ? (
+            <RollingDigit
+              key={`d-${index}`}
+              digit={Number(char)}
+              delayMs={index * 90}
+            />
+          ) : (
+            <span key={`s-${index}`} className="metric-sep">
+              {char}
+            </span>
+          ),
+        )}
+      </span>
+      <span className="metric-label">{METRIC_LABEL}</span>
+    </p>
+  )
+}
 
 function App() {
   return (
-    <main className="cockpit">
-      <p className="eyebrow">Level 0</p>
-      <h1>Cockpit</h1>
-      <p className="lede">
-        Dev server is live. Performance budget is in CLAUDE.md. Ready to ship.
-      </p>
-      <ul className="checks" aria-label="Level 0 status">
-        <li>Vite running on localhost:5173</li>
-        <li>CLAUDE.md performance budget in project root</li>
-        <li>Empty starter ready for the next build</li>
-      </ul>
+    <main className="hero">
+      <div className="hero-copy">
+        <p className="brand">Cockpit</p>
+        <h1 className="headline">First motion in the loop.</h1>
+        <RollingMetric value={METRIC_VALUE} />
+        <p className="lede">
+          Prompt, generate, refine, ship — fake metric, real animation.
+        </p>
+      </div>
     </main>
   )
 }
